@@ -1,0 +1,33 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Vue
+vue3-project/dist/
+vue3-project/.vite/
+vue3-project/.DS_Store
+
+# Java
+knowledge-back/target/
+knowledge-back/.idea/
+knowledge-back/*.iml
+knowledge-back/.classpath
+knowledge-back/.project
+knowledge-back/.settings/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.class
+*.jar
+*.war
