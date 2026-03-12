@@ -5,8 +5,6 @@ import com.knowledge.back.entity.User;
 import com.knowledge.back.repository.UserRepository;
 import com.knowledge.back.service.TokenService;
 import com.knowledge.back.util.JwtUtil;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -14,12 +12,17 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
 public class AuthController {
 
     private final UserRepository userRepository;
     private final JwtUtil jwtUtil;
     private final TokenService tokenService;
+
+    public AuthController(UserRepository userRepository, JwtUtil jwtUtil, TokenService tokenService) {
+        this.userRepository = userRepository;
+        this.jwtUtil = jwtUtil;
+        this.tokenService = tokenService;
+    }
 
     @PostMapping("/login")
     public Result<Map<String, Object>> login(@RequestBody LoginRequest request) {
@@ -88,8 +91,23 @@ public class AuthController {
     }
 }
 
-@Data
 class LoginRequest {
     private String username;
     private String password;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
 }

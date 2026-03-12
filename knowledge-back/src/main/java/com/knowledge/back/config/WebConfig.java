@@ -17,11 +17,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(tokenInterceptor)
                 .addPathPatterns("/api/**")
-                .excludePathPatterns(
-                        "/api/auth/login",
-                        "/api/auth/info",
-                        "/api/users/all"
-                );
+                .excludePathPatterns("/api/auth/login");
     }
 
     @Override

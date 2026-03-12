@@ -58,6 +58,7 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useStore } from 'vuex'
 import { ElMessage } from 'element-plus'
+import { login, logout, getUserInfo } from '../api/auth'
 
 const router = useRouter()
 const store = useStore()
@@ -90,19 +91,43 @@ const rules = {
 const handleLogin = async () => {
   if (!loginFormRef.value) return
 
-  await loginFormRef.value.validate((valid) => {
+  await loginFormRef.value.validate(async (valid) => {
     if (valid) {
       loading.value = true
-      setTimeout(() => {
-        const user = {
+      try {
+        const res = await login({
           username: loginForm.username,
-          token: 'mock-token-' + Date.now(),
+          password: loginForm.password,
+        })
+
+        if (res.code === 200) {
+          localStorage.setItem('token', res.data.token)
+
+          const infoRes = await getUserInfo()
+          if (infoRes.code === 200 && infoRes.data) {
+            const userData = infoRes.data
+            const user = {
+              username: userData.username,
+              userId: userData.id,
+              email: userData.email,
+              roleId: userData.roleId,
+              roleName: userData.roleName,
+              token: res.data.token,
+            }
+            localStorage.setItem('userInfo', JSON.stringify(user))
+            localStorage.setItem('isAuthenticated', 'true')
+            store.dispatch('login', user)
+          }
+          ElMessage.success('登录成功')
+          router.push('/home')
+        } else {
+          ElMessage.error(res.message || '登录失败')
         }
-        store.dispatch('login', user)
-        ElMessage.success('登录成功')
+      } catch (error) {
+        console.error('登录错误:', error)
+      } finally {
         loading.value = false
-        router.push('/home')
-      }, 1000)
+      }
     }
   })
 }

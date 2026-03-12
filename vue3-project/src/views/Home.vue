@@ -14,8 +14,12 @@
           @select="handleMenuSelect">
           <el-menu-item index="home">首页</el-menu-item>
           <el-menu-item index="ai">智能助手</el-menu-item>
-          <el-menu-item index="knowledge">知识管理</el-menu-item>
-          <el-menu-item index="system">系统管理</el-menu-item>
+          <el-menu-item index="knowledge" v-if="user?.roleId === 'admin'"
+            >知识管理</el-menu-item
+          >
+          <el-menu-item index="system" v-if="user?.roleId === 'admin'"
+            >系统管理</el-menu-item
+          >
         </el-menu>
       </div>
       <div class="header-right">

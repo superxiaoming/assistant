@@ -46,5 +46,12 @@ pagehelper:
   params: count=countSql
 
 jwt:
-  secret: knowledge-back-secret-key-2024
+  secret: knowledge-back-secret-key-2024-secure-jwt-token-generation
   expiration: 7200000
+
+logging:
+  level:
+    root: INFO
+    com.knowledge.back: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate: DEBUG

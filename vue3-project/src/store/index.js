@@ -2,8 +2,8 @@ import { createStore } from 'vuex'
 
 export default createStore({
   state: {
-    user: null,
-    isAuthenticated: false,
+    user: JSON.parse(localStorage.getItem('userInfo') || 'null'),
+    isAuthenticated: localStorage.getItem('isAuthenticated') === 'true',
   },
   mutations: {
     setUser(state, user) {
@@ -11,10 +11,10 @@ export default createStore({
       state.isAuthenticated = !!user
       if (user) {
         localStorage.setItem('isAuthenticated', 'true')
-        localStorage.setItem('user', JSON.stringify(user))
+        localStorage.setItem('userInfo', JSON.stringify(user))
       } else {
         localStorage.removeItem('isAuthenticated')
-        localStorage.removeItem('user')
+        localStorage.removeItem('userInfo')
       }
     },
   },

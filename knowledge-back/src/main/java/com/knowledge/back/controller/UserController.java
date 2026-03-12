@@ -3,19 +3,26 @@ package com.knowledge.back.controller;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.knowledge.back.common.Result;
+import com.knowledge.back.entity.Role;
 import com.knowledge.back.entity.User;
+import com.knowledge.back.repository.RoleRepository;
 import com.knowledge.back.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
-@RequiredArgsConstructor
 public class UserController {
 
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+
+    public UserController(UserRepository userRepository, RoleRepository roleRepository) {
+        this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
+    }
 
     @GetMapping
     public Result<PageInfo<User>> getUserList(
@@ -29,7 +36,7 @@ public class UserController {
         if (keyword != null && !keyword.isEmpty()) {
             users = userRepository.findAll();
         } else {
-            users = userRepository.findByIsdeleteFalse();
+            users = userRepository.findByIsdeleteIsFalse();
         }
 
         PageInfo<User> pageInfo = new PageInfo<>(users);
@@ -53,16 +60,35 @@ public class UserController {
         if (userRepository.existsByUsername(user.getUsername())) {
             return Result.error("用户名已存在");
         }
+        if (user.getRoleId() != null && !user.getRoleId().isEmpty()) {
+            Role role = roleRepository.findById(user.getRoleId()).orElse(null);
+            if (role != null) {
+                List<Role> roles = new ArrayList<>();
+                roles.add(role);
+                user.setRoles(roles);
+            }
+        }
         return Result.success(userRepository.save(user));
     }
 
     @PutMapping("/{id}")
     public Result<User> updateUser(@PathVariable String id, @RequestBody User user) {
-        if (!userRepository.existsById(id)) {
+        User existingUser = userRepository.findById(id).orElse(null);
+        if (existingUser == null) {
             return Result.error(404, "用户不存在");
         }
-        user.setId(id);
-        return Result.success(userRepository.save(user));
+        existingUser.setEmail(user.getEmail());
+        existingUser.setIphone(user.getIphone());
+        existingUser.setEnable(user.getEnable());
+        if (user.getRoleId() != null && !user.getRoleId().isEmpty()) {
+            Role role = roleRepository.findById(user.getRoleId()).orElse(null);
+            if (role != null) {
+                List<Role> roles = new ArrayList<>();
+                roles.add(role);
+                existingUser.setRoles(roles);
+            }
+        }
+        return Result.success(userRepository.save(existingUser));
     }
 
     @DeleteMapping("/{id}")

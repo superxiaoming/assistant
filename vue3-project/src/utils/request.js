@@ -17,7 +17,7 @@ service.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error)
-  }
+  },
 )
 
 service.interceptors.response.use(
@@ -45,7 +45,7 @@ service.interceptors.response.use(
       ElMessage.error('请求配置错误')
     }
     return Promise.reject(error)
-  }
+  },
 )
 
 export default service
